@@ -1,0 +1,728 @@
+:root {
+  --primary-red: #ff1a1a;
+  --primary-gradient: linear-gradient(135deg, #ff1a1a, #ff4d4d);
+  --text-light: #ffffff;
+  --error: #ff4d4d;
+  --success: #00ff88;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Fondo general */
+body.login-body {
+  min-height: 100vh;
+  background: url("../img/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Login / Register Container */
+.login-container {
+  background-color: rgba(0, 0, 0, 0.55);
+  padding: 40px 30px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  transition: transform 0.3s;
+  backdrop-filter: blur(5px);
+  margin-top: 100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.login-container:hover {
+  transform: scale(1.02);
+}
+
+.login-container .title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-red);
+  margin-bottom: 30px;
+}
+
+.login-container .title span {
+  color: var(--text-light);
+}
+
+/* Inputs */
+.input-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  color: var(--text-light);
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.input-group input {
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 2px solid #333;
+  background-color: rgba(0, 0, 0, 0.4);
+  color: var(--text-light);
+  outline: none;
+  transition: border 0.3s;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-red);
+}
+
+.input-group small.error {
+  color: var(--error);
+  margin-top: 5px;
+  font-size: 0.85rem;
+}
+
+/* Botones */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary-gradient);
+  color: var(--text-light);
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+}
+
+/* Links de registro */
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+  color: white;
+}
+
+.register-link a {
+  color: var(--primary-red);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Mostrar contraseña y Recuérdame */
+.show-password,
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  color: var(--text-light); /* Letra blanca */
+}
+
+.show-password input,
+.remember-me input {
+  width: auto;
+}
+
+/* Home Container y tarjetas */
+.home-container {
+  margin-top: 50px;
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  background-color: rgba(0, 0, 0, 0.55);
+  padding: 40px 30px;
+  border-radius: 20px;
+  color: var(--text-light);
+  backdrop-filter: blur(5px);
+}
+
+/* Header home */
+.home-header h1 {
+  font-size: 2.4rem;
+  color: var(--primary-red);
+  text-align: center;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Botón cerrar sesión */
+.logout-btn {
+  background: var(--primary-gradient);
+  padding: 4px 8px;
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  color: var(--text-light);
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.logout-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+}
+
+/* Tarjetas home */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 25px;
+  padding: 40px 30px;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.5s, background 0.4s, box-shadow 0.4s;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+.cards-container .card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.cards-container .card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cards-container .card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.cards-container .card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.cards-container .card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card p {
+  font-size: 1.05rem;
+  color: var(--text-light);
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.06);
+  background: rgba(255, 26, 26, 0.35);
+  border: 2px solid var(--primary-red);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Botones de Rutinas --- */
+.header-left {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.back-btn,
+.logout-btn {
+  background: var(--primary-gradient);
+  padding: 4px 8px;
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  color: var(--text-light);
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.back-btn:hover,
+.logout-btn:hover {
+  background-color: #b71c1c;
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-link .card {
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.card-link .card:hover {
+  transform: scale(1.03);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------------- Cardio Page con caja central ---------------- */
+body.cardio-page {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Fondo con textura */
+.cardio-background {
+  background: url("/img/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Caja central */
+.cardio-container {
+  background-color: rgba(0, 0, 0, 0.7); /* translúcido */
+  padding: 40px 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 1200px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+/* Header con botones y título */
+.rutinas-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+/* Título centrado */
+.rutinas-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.4rem;
+  color: var(--primary-red);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+/* Botones volver y cerrar sesión */
+.back-btn,
+.logout-btn {
+  background: var(--primary-gradient);
+  padding: 6px 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.back-btn:hover,
+.logout-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+}
+
+/* Contenedor de tarjetas */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* Tarjetas de ejercicios */
+.card {
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 20px;
+  padding: 25px 20px;
+  text-align: center;
+  color: #ffffff;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.4s, background 0.3s, border 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Retardo progresivo para animación */
+.cards-container .card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.cards-container .card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cards-container .card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.cards-container .card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.cards-container .card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+/* Contenido de tarjetas */
+.card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card p {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Hover: solo color rojo ligero */
+.card:hover {
+  transform: translateY(-8px) scale(1.05);
+  background: rgba(255, 26, 26, 0.25);
+  border: 2px solid var(--primary-red);
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cards-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .rutinas-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+  .cardio-container {
+    padding: 30px 15px;
+  }
+  .rutinas-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .cards-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .home-header h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .home-container {
+    padding: 30px 15px;
+  }
+  .home-header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ---------------- Tarjeta de Perfil ---------------- */
+.profile-main {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.profile-card {
+  background: rgba(0, 0, 0, 0.55); /* Fondo translúcido */
+  border-radius: 20px;
+  padding: 30px 25px;
+  text-align: center;
+  color: #ffffff;
+  max-width: 400px;
+  width: 100%;
+  transition: transform 0.3s, background 0.3s;
+}
+
+/* Hover: ligero efecto y cambio de color rojo suave */
+.profile-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 26, 26, 0.15); /* rojo translúcido */
+  border: 2px solid var(--primary-red);
+}
+
+/* Foto de usuario */
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  object-fit: cover;
+  border: 2px solid var(--primary-red);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover sobre la imagen opcional: efecto sutil */
+.profile-img:hover {
+  transform: scale(1.05);
+}
+
+/* Nombre de usuario */
+.profile-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Información adicional */
+.profile-card p {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+/* ---------------- Estadísticas perfil ---------------- */
+.profile-stats {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.stat p {
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+.stat-bar {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  background: var(--primary-red);
+  width: 0;
+  transition: width 1s ease-in-out;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-card {
+    padding: 25px 20px;
+  }
+  .profile-img {
+    width: 100px;
+    height: 100px;
+  }
+  .profile-card h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 20px 15px;
+  }
+  .profile-img {
+    width: 90px;
+    height: 90px;
+  }
+  .profile-card h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------------- Preferencias ---------------- */
+.preferences-section {
+  margin-top: 40px;
+  width: 90%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.preferences-title {
+  font-size: 1.8rem;
+  color: var(--primary-red);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.preferences-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.preference-card {
+  background: rgba(0, 0, 0, 0.55); /* Fondo translúcido */
+  border-radius: 20px;
+  padding: 20px 15px;
+  color: #ffffff;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.preference-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 26, 26, 0.15); /* Hover rojo suave */
+  border: 2px solid var(--primary-red);
+}
+
+.preference-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Switch toggle */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  position: relative;
+  font-size: 0.95rem;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: relative;
+  width: 40px;
+  height: 18px;
+  background-color: #ccc;
+  border-radius: 34px;
+  display: inline-block;
+  transition: 0.4s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+.switch input:checked + .slider {
+  background-color: var(--primary-red);
+}
+
+/* Inputs numéricos */
+.preference-card input[type="number"] {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 2px solid #333;
+  background-color: rgba(0, 0, 0, 0.4);
+  color: var(--text-light);
+  outline: none;
+  margin-top: 5px;
+}
+
+.preference-card input[type="number"]:focus {
+  border-color: var(--primary-red);
+}
+
+/* Etiquetas dentro de las tarjetas */
+.preference-card label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .preferences-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .preferences-container {
+    grid-template-columns: 1fr;
+  }
+  .preferences-title {
+    font-size: 1.5rem;
+  }
+  .preference-card h3 {
+    font-size: 1rem;
+  }
+}

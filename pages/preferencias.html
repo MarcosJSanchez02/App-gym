@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferencias - Gym App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="cardio-page">
+    <div class="cardio-background">
+        <div class="cardio-container">
+            <!-- Header -->
+            <header class="rutinas-header">
+                <button id="btnVolver" class="back-btn">⬅ Volver</button>
+                <h1 class="rutinas-title">Preferencias</h1>
+                <button id="btnCerrarSesion" class="logout-btn">Cerrar sesión</button>
+            </header>
+
+            <!-- Sección de Preferencias -->
+            <section class="preferences-section">
+                <h2 class="preferences-title">Preferencias</h2>
+
+                <div class="preferences-container">
+                    <!-- Notificaciones -->
+                    <div class="preference-card">
+                        <h3>Notificaciones</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="notifEntrenamiento" checked>
+                            <span class="slider"></span>
+                            Recordatorios de entrenamiento
+                        </label>
+                        <label class="switch">
+                            <input type="checkbox" id="notifLogros" checked>
+                            <span class="slider"></span>
+                            Alertas de logros
+                        </label>
+                        <label class="switch">
+                            <input type="checkbox" id="notifPromos">
+                            <span class="slider"></span>
+                            Promociones y novedades
+                        </label>
+                    </div>
+
+                    <!-- Objetivos -->
+                    <div class="preference-card">
+                        <h3>Objetivos</h3>
+                        <label>
+                            Meta calorías diarias:
+                            <input type="number" id="metaCalorias" value="500" min="0">
+                        </label>
+                        <label>
+                            Entrenamientos semanales:
+                            <input type="number" id="metaEntrenamientos" value="3" min="0">
+                        </label>
+                    </div>
+
+                    <!-- Entrenamientos preferidos -->
+                    <div class="preference-card">
+                        <h3>Entrenamientos</h3>
+                        <label><input type="checkbox" id="prefFuerza" checked> Fuerza</label>
+                        <label><input type="checkbox" id="prefCardio" checked> Cardio</label>
+                        <label><input type="checkbox" id="prefFlexibilidad"> Flexibilidad</label>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/js/preferencias.js"></script>
+</body>
+
+</html>
